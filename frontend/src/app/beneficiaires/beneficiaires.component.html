@@ -1,0 +1,49 @@
+<div class="p-3">
+  <div class="card mb-3">
+    <div class="card-header">Nouveau bénéficiaire</div>
+    <div class="card-body">
+      <form class="row g-2" (ngSubmit)="creer()">
+        <div class="col-md-3">
+          <input class="form-control" placeholder="Nom" name="nom" [(ngModel)]="beneficiaire.nom">
+        </div>
+        <div class="col-md-3">
+          <input class="form-control" placeholder="Prénom" name="prenom" [(ngModel)]="beneficiaire.prenom">
+        </div>
+        <div class="col-md-3">
+          <input class="form-control" placeholder="RIB (24 chiffres)" name="rib" [(ngModel)]="beneficiaire.rib">
+        </div>
+        <div class="col-md-2">
+          <select class="form-select" name="type" [(ngModel)]="beneficiaire.type">
+            <option value="PHYSIQUE">Physique</option>
+            <option value="MORALE">Morale</option>
+          </select>
+        </div>
+        <div class="col-md-1">
+          <button class="btn btn-primary w-100"><i class="bi bi-plus"></i></button>
+        </div>
+      </form>
+      @if (message) {
+        <div class="alert alert-info mt-2 mb-0">{{ message }}</div>
+      }
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header">Bénéficiaires</div>
+    <div class="card-body">
+      <form class="input-group mb-2" (ngSubmit)="chercher()">
+        <input class="form-control" placeholder="Rechercher par nom" name="keyword" [(ngModel)]="keyword">
+        <button class="btn btn-outline-primary"><i class="bi bi-search"></i></button>
+      </form>
+      <table class="table">
+        <thead>
+        <tr><th>ID</th><th>Nom</th><th>Prénom</th><th>RIB</th><th>Type</th></tr>
+        </thead>
+        <tbody>
+          @for (b of beneficiaires; track b.id) {
+            <tr><td>{{ b.id }}</td><td>{{ b.nom }}</td><td>{{ b.prenom }}</td><td>{{ b.rib }}</td><td>{{ b.type }}</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
