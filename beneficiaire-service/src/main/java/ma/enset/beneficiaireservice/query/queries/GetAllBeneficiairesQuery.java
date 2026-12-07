@@ -1,4 +1,4 @@
 package ma.enset.beneficiaireservice.query.queries;
 
-public class GetAllBeneficiairesQuery {
+public record GetAllBeneficiairesQuery(String keyword) {
 }

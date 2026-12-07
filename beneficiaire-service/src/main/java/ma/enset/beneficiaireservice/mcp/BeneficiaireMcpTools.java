@@ -1,5 +1,6 @@
 package ma.enset.beneficiaireservice.mcp;
 
+import ma.enset.beneficiaireservice.query.dto.BeneficiaireListResponseDTO;
 import ma.enset.beneficiaireservice.query.entities.Beneficiaire;
 import ma.enset.beneficiaireservice.query.queries.GetAllBeneficiairesQuery;
 import ma.enset.beneficiaireservice.query.queries.GetBeneficiaireByIdQuery;
@@ -21,8 +22,8 @@ public class BeneficiaireMcpTools {
 
     @McpTool(description = "Retourne la liste de tous les beneficiaires avec leur id, nom, prenom, RIB et type de personne")
     public List<Beneficiaire> getAllBeneficiaires() {
-        return queryGateway.query(new GetAllBeneficiairesQuery(),
-                ResponseTypes.multipleInstancesOf(Beneficiaire.class)).join();
+        return queryGateway.query(new GetAllBeneficiairesQuery(""),
+                ResponseTypes.instanceOf(BeneficiaireListResponseDTO.class)).join().beneficiaires();
     }
 
     @McpTool(description = "Retourne un beneficiaire a partir de son identifiant")

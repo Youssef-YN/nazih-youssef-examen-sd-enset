@@ -1,4 +1,4 @@
 package ma.enset.virementservice.query.queries;
 
-public class GetAllVirementsQuery {
+public record GetAllVirementsQuery(String keyword) {
 }

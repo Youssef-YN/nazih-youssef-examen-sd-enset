@@ -1,13 +1,12 @@
 package ma.enset.virementservice.query.handlers;
 
+import ma.enset.virementservice.query.dto.VirementListResponseDTO;
 import ma.enset.virementservice.query.entities.Virement;
 import ma.enset.virementservice.query.queries.GetAllVirementsQuery;
 import ma.enset.virementservice.query.queries.GetVirementByIdQuery;
 import ma.enset.virementservice.query.repository.VirementRepository;
 import org.axonframework.queryhandling.QueryHandler;
 import org.springframework.stereotype.Component;
-
-import java.util.List;
 
 @Component
 public class VirementQueryHandler {
@@ -18,8 +17,8 @@ public class VirementQueryHandler {
     }
 
     @QueryHandler
-    public List<Virement> on(GetAllVirementsQuery query) {
-        return virementRepository.findAll();
+    public VirementListResponseDTO on(GetAllVirementsQuery query) {
+        return new VirementListResponseDTO(virementRepository.findByDescriptionContainsIgnoreCase(query.keyword()));
     }
 
     @QueryHandler

@@ -1,5 +1,6 @@
 package ma.enset.beneficiaireservice.query.controllers;
 
+import ma.enset.beneficiaireservice.query.dto.BeneficiaireListResponseDTO;
 import ma.enset.beneficiaireservice.query.entities.Beneficiaire;
 import ma.enset.beneficiaireservice.query.queries.GetAllBeneficiairesQuery;
 import ma.enset.beneficiaireservice.query.queries.GetBeneficiaireByIdQuery;
@@ -20,9 +21,10 @@ public class BeneficiaireQueryController {
     }
 
     @GetMapping("/all")
-    public CompletableFuture<List<Beneficiaire>> getAllBeneficiaires() {
-        return queryGateway.query(new GetAllBeneficiairesQuery(),
-                ResponseTypes.multipleInstancesOf(Beneficiaire.class));
+    public CompletableFuture<List<Beneficiaire>> getAllBeneficiaires(@RequestParam(defaultValue = "") String keyword) {
+        return queryGateway.query(new GetAllBeneficiairesQuery(keyword),
+                        ResponseTypes.instanceOf(BeneficiaireListResponseDTO.class))
+                .thenApply(BeneficiaireListResponseDTO::beneficiaires);
     }
 
     @GetMapping("/{beneficiaireId}")

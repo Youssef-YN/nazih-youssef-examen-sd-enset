@@ -1,5 +1,6 @@
 package ma.enset.virementservice.mcp;
 
+import ma.enset.virementservice.query.dto.VirementListResponseDTO;
 import ma.enset.virementservice.query.entities.Virement;
 import ma.enset.virementservice.query.queries.GetAllVirementsQuery;
 import ma.enset.virementservice.query.queries.GetVirementByIdQuery;
@@ -21,8 +22,8 @@ public class VirementMcpTools {
 
     @McpTool(description = "Retourne la liste de tous les virements avec leur id, beneficiaireId, RIB source, montant en DH, description, date, type et etat")
     public List<Virement> getAllVirements() {
-        return queryGateway.query(new GetAllVirementsQuery(),
-                ResponseTypes.multipleInstancesOf(Virement.class)).join();
+        return queryGateway.query(new GetAllVirementsQuery(""),
+                ResponseTypes.instanceOf(VirementListResponseDTO.class)).join().virements();
     }
 
     @McpTool(description = "Retourne un virement a partir de son identifiant")

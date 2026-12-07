@@ -1,5 +1,6 @@
 package ma.enset.virementservice.query.controllers;
 
+import ma.enset.virementservice.query.dto.VirementListResponseDTO;
 import ma.enset.virementservice.query.entities.Virement;
 import ma.enset.virementservice.query.queries.GetAllVirementsQuery;
 import ma.enset.virementservice.query.queries.GetVirementByIdQuery;
@@ -20,9 +21,10 @@ public class VirementQueryController {
     }
 
     @GetMapping("/all")
-    public CompletableFuture<List<Virement>> getAllVirements() {
-        return queryGateway.query(new GetAllVirementsQuery(),
-                ResponseTypes.multipleInstancesOf(Virement.class));
+    public CompletableFuture<List<Virement>> getAllVirements(@RequestParam(defaultValue = "") String keyword) {
+        return queryGateway.query(new GetAllVirementsQuery(keyword),
+                        ResponseTypes.instanceOf(VirementListResponseDTO.class))
+                .thenApply(VirementListResponseDTO::virements);
     }
 
     @GetMapping("/{virementId}")
